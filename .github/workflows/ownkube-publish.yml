@@ -1,3 +1,6 @@
+# ownkube-workflow-version: 2
+# Managed by Ownkube. Edits are preserved on push but the platform may
+# offer to replace this file when the template version changes.
 name: Build and publish container image to Ownkube
 
 on:
@@ -42,7 +45,7 @@ jobs:
         with:
           images: 654654449092.dkr.ecr.ap-south-1.amazonaws.com/ownkube/pwnedlabs/sample-go-app
           tags: |
-            type=sha,format=long
+            type=sha,format=long,prefix=
             type=ref,event=branch
 
       - name: Build and push image
