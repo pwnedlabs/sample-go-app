@@ -15,6 +15,13 @@ func main() {
 		port = "8080"
 	}
 
+	hostname, err := os.Hostname()
+	if err != nil {
+		log.Printf("could not resolve hostname: %v", err)
+		hostname = "unknown"
+	}
+	log.Printf("pod hostname: %s", hostname)
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", indexHandler)
 	mux.HandleFunc("/health", healthHandler)
